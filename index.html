@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelly Bae · Portfolio</title>
+<style>
+  :root{
+    --dark:#0d3a5c;
+    --dark2:#12507d;
+    --gold:#4fb3e0;
+    --gold-soft:#bfe6f7;
+    --text:#1e2f38;
+    --muted:#5c7482;
+    --bg:#f2f9fc;
+    --line:#d9edf5;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Pretendard','Noto Sans KR','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(13,58,92,0.96);
+    backdrop-filter:blur(6px);
+  }
+  nav{
+    max-width:1100px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{color:#fff;font-weight:700;letter-spacing:0.5px;font-size:17px;}
+  .logo span{color:var(--gold);}
+  .navlinks{display:flex;gap:28px;list-style:none;}
+  .navlinks a{color:#cfe6f2;font-size:14px;transition:color .2s;}
+  .navlinks a:hover{color:var(--gold);}
+  .navtoggle{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(135deg,var(--dark) 0%, var(--dark2) 60%, #1c6a97 100%);
+    color:#fff;
+    padding:90px 24px 80px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;right:-100px;top:-100px;
+    width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle, rgba(79,179,224,0.25) 0%, transparent 70%);
+  }
+  .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;}
+  .eyebrow{color:var(--gold);font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-bottom:18px;}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:-1px;margin-bottom:6px;}
+  .hero h1 .kr{font-size:26px;font-weight:500;color:#bcdcec;display:block;margin-bottom:8px;letter-spacing:0;}
+  .hero .role{font-size:19px;color:var(--gold-soft);font-weight:500;margin:14px 0 26px;}
+  .hero p.bio{max-width:640px;color:#d5edf6;font-size:15.5px;line-height:1.85;}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:26px;margin-top:34px;}
+  .hero-meta div{font-size:13.5px;color:#bcdcec;}
+  .hero-meta strong{display:block;color:#fff;font-size:14px;margin-bottom:3px;}
+
+  section{max-width:1100px;margin:0 auto;padding:80px 24px;}
+  .section-head{margin-bottom:44px;}
+  .section-head .tag{color:var(--gold);font-size:12.5px;letter-spacing:3px;text-transform:uppercase;font-weight:700;}
+  .section-head h2{font-size:32px;font-weight:800;margin-top:8px;color:var(--text);}
+
+  /* EXPERIENCE */
+  .timeline{position:relative;}
+  .job{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:34px 38px;
+    margin-bottom:26px;
+    position:relative;
+    transition:box-shadow .25s, transform .25s;
+  }
+  .job:hover{box-shadow:0 14px 34px rgba(13,58,92,0.1);transform:translateY(-2px);}
+  .job-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px;}
+  .job-title{font-size:21px;font-weight:800;color:var(--text);}
+  .job-title .company{color:#1d7fae;}
+  .job-period{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap;background:#e6f4fa;padding:4px 12px;border-radius:20px;}
+  .job-sub{font-size:14px;color:var(--muted);font-style:italic;margin-bottom:20px;}
+
+  .projects-box{
+    background:linear-gradient(135deg,#eaf7fc,#dcf0f9);
+    border:1px solid #b9e2f2;
+    border-radius:10px;
+    padding:20px 24px;
+    margin-bottom:22px;
+  }
+  .projects-box h4{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#1d7fae;margin-bottom:12px;}
+  .projects-box ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+  .projects-box li{font-size:14.5px;color:#2a4652;padding-left:18px;position:relative;}
+  .projects-box li::before{content:"★";position:absolute;left:0;color:var(--gold);font-size:12px;top:3px;}
+  .projects-box li b{color:#0f3550;}
+
+  /* PROJECT DETAIL (Problem / Role / Result) */
+  .project-detail{
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:22px;
+  }
+  .pd-overview{
+    background:linear-gradient(135deg,#eaf7fc,#dcf0f9);
+    padding:18px 24px;
+    border-bottom:1px solid #b9e2f2;
+  }
+  .pd-overview .pd-label{font-size:13px;font-weight:700;color:#0f3550;display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+  .pd-overview p{font-size:14.5px;color:#2a4652;}
+  .pd-process{background:#fff;padding:22px 24px;}
+  .pd-process > .pd-label{font-size:13px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:6px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+  .pd-item{margin-bottom:16px;}
+  .pd-item:last-child{margin-bottom:0;}
+  .pd-tag{
+    display:inline-block;font-size:13px;font-weight:700;color:#0d3a5c;
+    background:#eaf7fc;padding:3px 12px;border-radius:6px;margin-bottom:8px;
+  }
+  .pd-item p{font-size:14px;color:#3d4d55;padding-left:4px;margin-bottom:4px;}
+  .pd-item p:last-child{margin-bottom:0;}
+
+  .job ul.tasks{list-style:none;}
+  .job ul.tasks li{
+    margin-bottom:14px;
+    padding-left:20px;
+    position:relative;
+    font-size:14.5px;
+    color:#2f4650;
+  }
+  .job ul.tasks li::before{
+    content:"";
+    position:absolute;left:0;top:8px;
+    width:6px;height:6px;border-radius:50%;
+    background:var(--gold);
+  }
+  .job ul.tasks li strong{display:block;color:var(--text);font-size:14.5px;margin-bottom:2px;}
+  .job ul.tasks li span.detail{color:var(--muted);font-size:13.5px;}
+
+  /* EDUCATION */
+  .edu-card{
+    background:var(--dark);
+    color:#fff;
+    border-radius:14px;
+    padding:38px 42px;
+  }
+  .edu-card h3{font-size:22px;font-weight:800;margin-bottom:6px;}
+  .edu-card .edu-sub{color:var(--gold-soft);font-size:14px;margin-bottom:4px;}
+  .edu-card .edu-major{color:#bcdcec;font-size:14px;margin-bottom:22px;}
+  .edu-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .edu-card li{font-size:14px;color:#e2f2fa;padding-left:20px;position:relative;}
+  .edu-card li::before{content:"◆";position:absolute;left:0;color:var(--gold);font-size:10px;top:4px;}
+
+  /* SKILLS / STRENGTHS */
+  .strengths{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;}
+  .strength-card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:26px 24px;
+  }
+  .strength-card .num{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:1px;margin-bottom:10px;}
+  .strength-card h4{font-size:16.5px;font-weight:700;margin-bottom:8px;}
+  .strength-card p{font-size:13.5px;color:var(--muted);}
+
+  footer{
+    background:var(--dark);
+    color:#bcdcec;
+    text-align:center;
+    padding:50px 24px 40px;
+    font-size:13.5px;
+  }
+  footer .fname{color:#fff;font-weight:700;font-size:16px;margin-bottom:10px;}
+  footer a.mail{color:var(--gold);}
+
+  @media (max-width:760px){
+    .navlinks{position:fixed;top:60px;left:0;right:0;background:var(--dark2);flex-direction:column;padding:20px 24px;gap:16px;display:none;}
+    .navlinks.open{display:flex;}
+    .navtoggle{display:block;}
+    .hero h1{font-size:36px;}
+    .hero h1 .kr{font-size:20px;}
+    .job{padding:26px 22px;}
+    .edu-card{padding:28px 26px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Kelly <span>Bae</span></div>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="navtoggle" id="navtoggle">☰</button>
+  </nav>
+</header>
+
+<section class="hero" id="about">
+  <div class="hero-inner">
+    <div class="eyebrow">HR · Recruitment · People Operations</div>
+    <h1><span class="kr">배가영</span>KELLY BAE</h1>
+    <div class="role">HR Manager · Recruitment &amp; Workforce Operations</div>
+    <p class="bio">
+      I am an HR professional with 3+ years of experience in recruitment, workforce operations, and policy
+      development. Having lived in the US, New Zealand, and China, I leverage my business-level fluency in
+      English and Chinese to lead seamless collaboration in multicultural environments. I am an expert in
+      managing the full recruitment lifecycle — from strategic sourcing to final onboarding — while ensuring
+      operational excellence through meticulous data analysis and process automation.
+    </p>
+    <div class="hero-meta">
+      <div><strong>Languages</strong>Korean · English · Chinese</div>
+      <div><strong>Experience</strong>3+ years, HR &amp; Operations</div>
+      <div><strong>Based on</strong>US / New Zealand / China background</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head">
+    <div class="tag">Career</div>
+    <h2>Experience</h2>
+  </div>
+
+  <div class="timeline">
+
+    <!-- Hyundai -->
+    <div class="job">
+      <div class="job-top">
+        <div class="job-title">Hyundai Motor Company <span class="company">— HR Manager</span></div>
+        <div class="job-period">2025.07 – Present</div>
+      </div>
+      <div class="job-sub">HR Headquarters, TA1 Team | Contract</div>
+
+      <div class="projects-box">
+        <h4>Key Projects</h4>
+        <ul>
+          <li><b>North America Recruitment</b> — Led end-to-end hiring initiatives for Hyundai's North America workforce, coordinating cross-border recruitment strategy and stakeholder alignment.</li>
+          <li><b>Global Internship Recruitment</b> — Managed international internship hiring programs in partnership with VNU, SOAS, and MISK universities, overseeing sourcing, screening, and candidate experience.</li>
+        </ul>
+      </div>
+
+      <ul class="tasks">
+        <li><strong>End-to-End Recruitment Management for All Divisions</strong>
+          <span class="detail">Oversee the entire recruitment lifecycle, including job postings, resume screening, interview scheduling, salary negotiations, and health check-up management.</span>
+        </li>
+        <li><strong>New Graduate &amp; Experienced Hire Operations</strong>
+          <span class="detail">Simultaneously manage entry-level and professional hiring, establishing and executing tailored operational strategies for each hire type; manage large-scale recruitment schedules and collaborate with evaluation committees; ensure evaluation objectivity by creating interviewer guidelines and pre-interview briefings; execute recruitment marketing and promotion.</span>
+        </li>
+        <li><strong>Direct Sourcing for Experienced Professionals</strong>
+          <span class="detail">Proactively secure top talent for core positions via LinkedIn and academic networks.</span>
+        </li>
+        <li><strong>Candidate Communication (CS &amp; Inquiry Handling)</strong>
+          <span class="detail">Manage overall candidate inquiries and resolve grievances to improve candidate experience.</span>
+        </li>
+        <li><strong>Part-time Staff Management</strong>
+          <span class="detail">Responsible for recruiting and training support personnel for hiring activities.</span>
+        </li>
+        <li><strong>Monitoring &amp; Research</strong>
+          <span class="detail">Develop HR strategies by tracking recruitment status and market trends.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Naver Z -->
+    <div class="job">
+      <div class="job-top">
+        <div class="job-title">Naver Z <span class="company">— Operations</span></div>
+        <div class="job-period">2023.09 – 2024.10</div>
+      </div>
+      <div class="job-sub">Trust and Safety Team | Contract</div>
+
+      <div class="project-detail">
+        <div class="pd-overview">
+          <div class="pd-label">📌 Project Overview: AI Automation Program Development</div>
+          <p>Built an internal AI-powered web program to process and sanction in-app reports on ZEPETO faster and more accurately.</p>
+        </div>
+        <div class="pd-process">
+          <div class="pd-label">🔄 Process</div>
+          <div class="pd-item">
+            <span class="pd-tag">Problem</span>
+            <p>The existing homepage-based workflow took 3+ minutes to process a single report, resulting in significant time and manpower waste. To address this, collaborated cross-functionally to develop an internal program that could reduce both processing time and required headcount.</p>
+          </div>
+          <div class="pd-item">
+            <span class="pd-tag">Role</span>
+            <p>Delivered training to the US partner agency (an English-speaking global outsourcing vendor) and provided immediate response whenever issues arose.</p>
+            <p>Conducted monthly training sessions and distributed materials covering 100+ policies used in user sanctioning.</p>
+          </div>
+          <div class="pd-item">
+            <span class="pd-tag">Result</span>
+            <p>With the new program, report processing time was reduced to 10–30 seconds per case, while also cutting the manpower required for operations.</p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="tasks">
+        <li><strong>Policy &amp; Guideline Development</strong>
+          <span class="detail">Established global user policies and updated field guidelines based on case studies.</span>
+        </li>
+        <li><strong>Training Program Planning and Execution</strong>
+          <span class="detail">Operated live training sessions via Zoom for outsourced operators in the US, creating case-based training materials; managed operational compliance by designing educational content for new policies or system changes.</span>
+        </li>
+        <li><strong>Process Optimization &amp; System Management</strong>
+          <span class="detail">Managed the 'ZAPPY' back-office system and analyzed workflows to propose automation tools for ticket processing and reporting.</span>
+        </li>
+        <li><strong>Global User Response &amp; CS Policy Establishment</strong>
+          <span class="detail">Built and operated response processes for global ZEPETO users.</span>
+        </li>
+        <li><strong>User Sanction &amp; Ticket Processing Operations</strong>
+          <span class="detail">Classified policy violations and executed user sanctions; proposed process improvements by analyzing recurring violation patterns based on ticket data.</span>
+        </li>
+        <li><strong>Moderator (Outsourced Agency) Training Management</strong>
+          <span class="detail">Planned training content for system and policy onboarding for outsourced moderators.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Hackers -->
+    <div class="job">
+      <div class="job-top">
+        <div class="job-title">Hackers <span class="company">— Operations/Planning</span></div>
+        <div class="job-period">2021.08 – 2023.05</div>
+      </div>
+      <div class="job-sub">Education Planning Team | Full-time</div>
+      <ul class="tasks">
+        <li><strong>Recruitment Operations</strong>
+          <span class="detail">Managed end-to-end recruitment for interns and part-time staff, including sourcing and interview coordination.</span>
+        </li>
+        <li><strong>Payroll &amp; Administration</strong>
+          <span class="detail">Handled payroll calculation and administration, implementing verification sheets to ensure 0% payment error rate.</span>
+        </li>
+        <li><strong>Contract &amp; Personnel Administration</strong>
+          <span class="detail">Handled pre-employment orientations, employment contracts, and secure management of sensitive personal information.</span>
+        </li>
+        <li><strong>Training Material Development</strong>
+          <span class="detail">Created and updated role-specific onboarding manuals and FAQs to streamline staff training.</span>
+        </li>
+        <li><strong>CS &amp; Refund Policy Management</strong>
+          <span class="detail">Managed customer inquiries and refund requests, contributing to operational process improvements based on feedback.</span>
+        </li>
+        <li><strong>Data-driven Performance Optimization</strong>
+          <span class="detail">Analyzed campaign data (CTR, Conversion, ROAS) to develop performance reports and optimize budget allocation.</span>
+        </li>
+        <li><strong>Ad Campaign &amp; Budget Management</strong>
+          <span class="detail">Managed SNS advertising content and executed monthly budget plans while monitoring competitor performance.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Naver China -->
+    <div class="job">
+      <div class="job-top">
+        <div class="job-title">Naver China <span class="company">— Dictionary PT</span></div>
+        <div class="job-period">2020.09 – 2021.06</div>
+      </div>
+      <div class="job-sub">Global Dictionary Team | Internship</div>
+      <ul class="tasks">
+        <li><strong>Content Development</strong>
+          <span class="detail">Defined comprehensive definitions and examples for various words in Naver Dictionary.</span>
+        </li>
+        <li><strong>Research &amp; Planning</strong>
+          <span class="detail">Conducted research to ensure the accuracy and relevance of dictionary entries.</span>
+        </li>
+        <li><strong>Open Dictionary Operation</strong>
+          <span class="detail">Managed the operation of Naver Open Dictionary platform.</span>
+        </li>
+        <li><strong>Collaboration &amp; Editing</strong>
+          <span class="detail">Partnered with new firms to review and edit dictionary content.</span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head">
+    <div class="tag">Education</div>
+    <h2>Academic Background</h2>
+  </div>
+  <div class="edu-card">
+    <h3>对外经贸大学 (UIBE)</h3>
+    <div class="edu-sub">Beijing, China | 2018.09 (Early Admission) – 2022.07 (Graduated with Highest Honors)</div>
+    <div class="edu-major">Major: Business Chinese / Business English</div>
+    <ul>
+      <li>2018–2022: 1st Place Academic Excellence Scholarship for four consecutive years</li>
+      <li>2019: 1st Place Chinese Government Scholarship for Academic Excellence</li>
+      <li>2019: Member of the 5th Honorary Diplomatic Corps, Embassy of the Republic of Korea in China</li>
+      <li>2020–2021: 2nd Place Excellence Award for Student President</li>
+      <li>2022: Graduated as the Top-Ranking Student (Valedictorian)</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="tag">Strengths</div>
+    <h2>What I Bring</h2>
+  </div>
+  <div class="strengths">
+    <div class="strength-card">
+      <div class="num">01</div>
+      <h4>Full-Cycle Recruitment</h4>
+      <p>End-to-end ownership from sourcing and screening to offer negotiation and onboarding, across new-grad, experienced-hire, and internship tracks.</p>
+    </div>
+    <div class="strength-card">
+      <div class="num">02</div>
+      <h4>Global &amp; Cross-Cultural Ops</h4>
+      <p>Business-level English and Chinese, with direct experience running North America and global university partnership recruitment.</p>
+    </div>
+    <div class="strength-card">
+      <div class="num">03</div>
+      <h4>Policy &amp; Process Design</h4>
+      <p>Built global user policies, training programs, and back-office workflow automations at scale.</p>
+    </div>
+    <div class="strength-card">
+      <div class="num">04</div>
+      <h4>Data-Driven Decision Making</h4>
+      <p>Grounded in campaign and recruitment data analysis to optimize budgets, reporting, and hiring outcomes.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="fname">Kelly Bae · 배가영</div>
+  <div>HR Manager, Hyundai Motor Company</div>
+  <div style="margin-top:10px;">
+    <a class="mail" href="mailto:youngari1216@gmail.com">youngari1216@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navtoggle');
+  const links = document.getElementById('navlinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+
+</body>
+</html>
